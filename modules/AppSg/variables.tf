@@ -12,3 +12,8 @@ variable "alb_security_group_id" {
   description = "ID of the ALB security group"
   type        = string
 }
+
+variable "app_port" {
+  description = "Port the application listens on"
+  type        = number
+}

@@ -6,7 +6,7 @@ resource "aws_lb" "ALB" {
   security_groups = [var.alb_security_group_id]
   subnets         = var.public_subnet_ids
 
-  enable_deletion_protection = true
+  enable_deletion_protection = var.enable_deletion_protection
 
   tags = {
     Name = "${var.project_name}-alb"
@@ -16,7 +16,7 @@ resource "aws_lb" "ALB" {
 
 resource "aws_lb_target_group" "ALB-Tg" {
   name     = "${var.project_name}-tg"
-  port     = 8002
+  port     = var.app_port
   protocol = "HTTP"
   vpc_id   = var.vpc_id
 
@@ -24,7 +24,7 @@ resource "aws_lb_target_group" "ALB-Tg" {
     enabled  = true
     protocol = "HTTP"
     path     = "/"
-    port     = "8000"
+    port     = "traffic-port" # always the port the targets receive traffic on
   }
 
   tags = {

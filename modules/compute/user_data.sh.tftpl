@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+# Demo app: a static page served by Python, which ships with Ubuntu, so the
+# instance needs no package downloads to become healthy.
+mkdir -p /opt/app
+echo "<h1>Hello from $(hostname)</h1>" > /opt/app/index.html
+
+cat > /etc/systemd/system/app.service <<'UNIT'
+[Unit]
+Description=Demo web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server ${app_port} --directory /opt/app
+Restart=always
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now app.service

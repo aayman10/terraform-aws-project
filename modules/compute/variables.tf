@@ -42,3 +42,8 @@ variable "max_size" {
   description = "Maximum number of application instances"
   type        = number
 }
+
+variable "app_port" {
+  description = "Port the application listens on"
+  type        = number
+}

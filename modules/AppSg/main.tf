@@ -5,8 +5,8 @@ resource "aws_security_group" "app" {
 
   ingress {
     description     = "Application traffic from ALB"
-    from_port       = 8002
-    to_port         = 8002
+    from_port       = var.app_port
+    to_port         = var.app_port
     protocol        = "tcp"
     security_groups = [var.alb_security_group_id]
   }

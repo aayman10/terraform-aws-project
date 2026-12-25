@@ -9,6 +9,15 @@ resource "aws_launch_template" "app" {
     var.app_security_group_id
   ]
 
+  # Installs and starts the demo app on var.app_port at first boot.
+  user_data = base64encode(templatefile("${path.module}/user_data.sh.tftpl", {
+    app_port = var.app_port
+  }))
+
+  metadata_options {
+    http_tokens = "required" # IMDSv2 only
+  }
+
   tag_specifications {
     resource_type = "instance"
 
@@ -17,6 +26,7 @@ resource "aws_launch_template" "app" {
     }
   }
 }
+
 resource "aws_autoscaling_group" "app" {
   name = "${var.project_name}-asg"
 
@@ -29,6 +39,10 @@ resource "aws_autoscaling_group" "app" {
   target_group_arns = [
     var.target_group_arn
   ]
+
+  # Replace instances that fail the ALB health check, not only stopped ones.
+  health_check_type         = "ELB"
+  health_check_grace_period = 120
 
   launch_template {
     id      = aws_launch_template.app.id

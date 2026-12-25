@@ -75,3 +75,15 @@ variable "db_instance_class" {
   type        = string
   default     = "db.t3.micro"
 }
+
+variable "app_port" {
+  description = "Port the application listens on; used by the app, its security group and the ALB target group"
+  type        = number
+  default     = 8002
+}
+
+variable "alb_deletion_protection" {
+  description = "Protect the ALB from deletion. Keep false for a lab so terraform destroy works"
+  type        = bool
+  default     = false
+}

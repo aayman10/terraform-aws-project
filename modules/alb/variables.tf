@@ -17,3 +17,13 @@ variable "alb_security_group_id" {
   description = "ID of the ALB security group"
   type        = string
 }
+
+variable "app_port" {
+  description = "Port the application listens on"
+  type        = number
+}
+
+variable "enable_deletion_protection" {
+  description = "Block deletion of the ALB, including by terraform destroy"
+  type        = bool
+}

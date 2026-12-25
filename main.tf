@@ -67,6 +67,8 @@ module "sg_app" {
   vpc_id = module.vpc.vpc_id
 
   alb_security_group_id = module.sg_alb.security_group_id
+
+  app_port = var.app_port
 }
 
 
@@ -101,6 +103,10 @@ module "alb" {
   public_subnet_ids = module.vpc.public_subnet_ids
 
   alb_security_group_id = module.sg_alb.security_group_id
+
+  app_port = var.app_port
+
+  enable_deletion_protection = var.alb_deletion_protection
 }
 
 
@@ -130,6 +136,8 @@ module "compute" {
   min_size = var.min_size
 
   max_size = var.max_size
+
+  app_port = var.app_port
 }
 
 
